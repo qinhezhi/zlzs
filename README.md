@@ -6,6 +6,15 @@ jeewms兄弟产品jeemes，已经发布，微服务版本，包含大屏（改�
 #### 软件架构
 底层架构基于jeecg-cloud
 
+语言：Java 8
+
+IDE(JAVA)： IDEA / Eclipse安装lombok插件
+
+IDE(前端)： WebStorm 或者 IDEA
+
+依赖管理：Maven
+
+缓存：Redis
 
 #### 安装教程
 
