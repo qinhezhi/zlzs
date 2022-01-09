@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.mes.storage.mapper.MesStorageWholesaleMapper">
+
+    <select id="selectYclRkd" resultType="org.jeecg.modules.mes.storage.vo.ReportVo">
+        select a.id, c.purchase_id as attr1,a.materiel_code as attr2,b.client_code as attr3,a.materiel_name as
+        attr4,a.materiel_gauge as attr5,
+        '' as attr6,'' as attr7,a.input_unit as attr8,(select purchase_num from `jeecg-transaction`.mes_purchase_item where id=a.reserve_code) as attr9,sum(b.inware_num) as
+        attr10,DATE_FORMAT(b.create_time,'%Y-%m-%d') as attr11,(select sum(inware_num) from mes_storage_wholesale where base_dockettype='扫描入库' and  base_code=a.reserve_code) as attr13,
+        (select GROUP_CONCAT(DISTINCT(area_code)) from mes_storage_wholesale where base_dockettype='扫描入库' and  base_code=a.reserve_code) as attr14,
+        (select GROUP_CONCAT(DISTINCT(location_code)) from mes_storage_wholesale where base_dockettype='扫描入库' and  base_code=a.reserve_code) as attr15
+        from mes_certificate_item a,mes_storage_wholesale b,mes_certificate_perk c where a.id = b.base_rownum
+        and a.perk_id = c.id and a.mobile_type='扫描收货'
+        <if test="null!=attr1 and attr1!=''">
+            and c.purchase_id like CONCAT('%',#{attr1},'%')
+        </if>
+        <if test="null!=ids and ids.size > 0">
+            and c.purchase_id in
+            <foreach collection="ids" item="attrcd" open="(" separator="," close=")">
+                #{attrcd}
+            </foreach>
+        </if>
+        <if test="begindate!=null and begindate!=''">
+            and DATE_FORMAT(b.create_time,'%Y-%m-%d') = #{begindate}
+        </if>
+        group by
+        c.purchase_id,a.materiel_code,b.client_code,a.materiel_name,a.materiel_gauge,a.input_unit,a.input_num,DATE_FORMAT(b.create_time,'%Y%m%d')
+        order by DATE_FORMAT(b.create_time,'%Y%m%d') desc
+    </select>
+
+    <select id="exportYclRkd" resultType="org.jeecg.modules.mes.storage.vo.YclRkdReport">
+        select c.purchase_id as attr1,a.materiel_code as attr2,b.client_code as attr3,a.materiel_name as
+        attr4,a.materiel_gauge as attr5,
+        '' as attr6,'' as attr7,a.input_unit as attr8,a.input_num as attr9,sum(b.inware_num) as
+        attr10,DATE_FORMAT(b.create_time,'%Y-%m-%d') as attr11,
+        (select sum(inware_num) from mes_storage_wholesale where base_dockettype='扫描入库' and  base_code=a.reserve_code) as attr13,
+        (select GROUP_CONCAT(DISTINCT(area_code)) from mes_storage_wholesale where base_dockettype='扫描入库' and  base_code=a.reserve_code) as attr14,
+        (select GROUP_CONCAT(DISTINCT(location_code)) from mes_storage_wholesale where base_dockettype='扫描入库' and  base_code=a.reserve_code) as attr15
+        from mes_certificate_item a,mes_storage_wholesale b,mes_certificate_perk c where a.id = b.base_rownum
+        and a.perk_id = c.id and a.mobile_type='扫描收货'
+        <if test="null!=attr1 and attr1!=''">
+            and c.purchase_id like CONCAT('%',#{attr1},'%')
+        </if>
+        <if test="begindate!=null and begindate!=''">
+            and DATE_FORMAT(b.create_time,'%Y-%m-%d') = #{begindate}
+        </if>
+        <if test="null!=ids and ids.size > 0">
+            and a.id in
+            <foreach collection="ids" item="id" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        group by
+        c.purchase_id,a.materiel_code,b.client_code,a.materiel_name,a.materiel_gauge,a.input_unit,a.input_num,DATE_FORMAT(b.create_time,'%Y%m%d')
+    </select>
+
+    <select id="selectCpRkd" resultType="org.jeecg.modules.mes.storage.vo.ReportVo">
+        select a.id, a.command_id as attr1,a.materiel_code as attr2,'' as attr3,a.materiel_name as attr4,a.materiel_gauge as
+        attr5,
+        a.input_unit as attr6,sum(a.input_num) as attr7,DATE_FORMAT(a.create_time,'%Y-%m-%d') as attr8
+        from mes_certificate_item a where a.mobile_type='制令单扫描入库'
+        <if test="begindate!=null and begindate!=''">
+            and DATE_FORMAT(a.create_time,'%Y-%m-%d') = #{begindate}
+        </if>
+        <if test="null!=attr1 and attr1.size > 0">
+            and a.command_id in
+            <foreach collection="attr1" item="attrcd" open="(" separator="," close=")">
+                #{attrcd}
+            </foreach>
+        </if>
+        <!--<if test="null!=attr1 and attr1!=''">
+            and a.command_id like CONCAT('%',#{attr1},'%')
+        </if>-->
+        <if test="null!=attr2 and attr2!=''">
+            and a.materiel_code like CONCAT('%',#{attr2},'%')
+        </if>
+        <if test="null!=attr4 and attr4!=''">
+            and a.materiel_name like CONCAT('%',#{attr4},'%')
+        </if>
+        group by
+        a.command_id,a.materiel_code,a.materiel_name,a.materiel_gauge,a.input_unit,DATE_FORMAT(a.create_time,'%Y%m%d')
+    </select>
+
+
+    <select id="selectCpChd" resultType="org.jeecg.modules.mes.storage.vo.ReportVo">
+        select a.id, a.base_code as attr1,a.product_code as attr2,'' as attr3,a.product_name as attr4,'' as attr5,a.unit as
+        attr6,
+        a.inware_num as attr7,a.shelf_code as attr8,a.shelf_state as attr9,DATE_FORMAT(a.create_time,'%Y-%m-%d') as attr10
+        from mes_storage_wholesale a
+        where a.base_dockettype='扫描发货'
+        <if test="begindate!=null and begindate!=''">
+            and DATE_FORMAT(a.create_time,'%Y-%m-%d') = #{begindate}
+        </if>
+        <!--<if test="null!=attr1 and attr1!=''">
+            and a.base_code like CONCAT('%',#{attr1},'%')
+        </if>-->
+        <if test="null!=attr1 and attr1.size > 0">
+            and a.base_code in
+            <foreach collection="attr1" item="attrcd" open="(" separator="," close=")">
+                #{attrcd}
+            </foreach>
+        </if>
+        <if test="null!=attr2 and attr2!=''">
+            and a.product_code like CONCAT('%',#{attr2},'%')
+        </if>
+        <if test="null!=attr4 and attr4!=''">
+            and a.product_name like CONCAT('%',#{attr4},'%')
+        </if>
+    </select>
+
+
+    <select id="selectLld" resultType="org.jeecg.modules.mes.storage.vo.ReportVo">
+        select a.product_code as attr1,'' as attr2,a.product_name as attr3,'' as attr4,
+        '' as attr5,'' as attr6,sum(inware_num) as attr7,a.query4 as attr8 from mes_storage_wholesale a where
+        base_dockettype='扫描发料'
+        <if test="commadid!=null and commadid!=''">
+            and a.query4 = #{commadid}
+        </if>
+        group by a.product_code,a.product_name,a.query4
+    </select>
+
+    <select id="selectTld" resultType="org.jeecg.modules.mes.storage.vo.ReportVo">
+
+    </select>
+
+    <!--原材料进销存-->
+    <select id="selectYclJxc" resultType="org.jeecg.modules.mes.storage.vo.ReportVo">
+
+        SELECT
+        a.id,
+        a.materiel_code AS attr1,
+        '' AS attr2,
+        a.materiel_name AS attr3,
+        a.materiel_gague AS attr4,
+        '' AS attr5,
+        '' AS attr6,
+        a.query3 AS attr7,
+        (SELECT sum(t.inware_num) FROM mes_storage_wholesale t WHERE base_dockettype = '扫描入库' and DATE_FORMAT(t.create_time, '%Y%m') = DATE_FORMAT(now(), '%Y%m') AND t.product_code = a.materiel_code AND t.location_code = a.location_code) AS attr8,
+        (SELECT sum(t.inware_num) FROM mes_storage_wholesale t WHERE base_dockettype = '扫描入库' AND DATE_FORMAT(t.create_time, '%Y') = DATE_FORMAT(now(), '%Y') AND t.product_code = a.materiel_code AND t.location_code = a.location_code) AS attr9,
+        (SELECT sum(t.inware_num) FROM mes_storage_wholesale t WHERE base_dockettype = '扫描发料' AND DATE_FORMAT(t.create_time, '%Y%m') = DATE_FORMAT(now(), '%Y%m') AND t.product_code = a.materiel_code ) AS attr10,
+        (SELECT sum(t.inware_num) FROM mes_storage_wholesale t WHERE base_dockettype = '扫描发料' AND DATE_FORMAT(t.create_time, '%Y') = DATE_FORMAT(now(), '%Y') AND t.product_code = a.materiel_code ) AS attr11,
+        a.stock_num AS attr12,
+        '' AS attr13,
+        a.area_code AS attr14,
+        a.location_code AS attr15
+        FROM mes_stock_manage a WHERE (a.query5 is null or a.query5 != '成品')
+        <if test="materid!=null and materid!=''">
+            and a.materiel_code = #{materid}
+        </if>
+        <if test="areaCode!=null and areaCode!=''">
+            and a.area_code = #{areaCode}
+        </if>
+        <if test="locationCode!=null and locationCode!=''">
+            and a.location_code = #{locationCode}
+        </if>
+
+    </select>
+
+    <!--导出原材料进销存-->
+    <select id="exportXlsYclJxc" resultType="org.jeecg.modules.mes.storage.vo.ReportVo">
+        SELECT
+        a.materiel_code AS attr1,
+        '' AS attr2,
+        a.materiel_name AS attr3,
+        a.materiel_gague AS attr4,
+        '' AS attr5,
+        '' AS attr6,
+        a.query3 AS attr7,
+        (SELECT sum(t.inware_num) FROM mes_storage_wholesale t WHERE base_dockettype = '扫描入库' and DATE_FORMAT(t.create_time, '%Y%m') = DATE_FORMAT(now(), '%Y%m') AND t.product_code = a.materiel_code AND t.location_code = a.location_code) AS attr8,
+        (
+        SELECT
+        sum(t.inware_num)
+        FROM
+        mes_storage_wholesale t
+        WHERE
+        base_dockettype = '扫描入库'
+        AND DATE_FORMAT(t.create_time, '%Y') = DATE_FORMAT(now(), '%Y')
+        AND t.product_code = a.materiel_code
+        AND t.location_code = a.location_code
+        ) AS attr9,
+        (
+        SELECT
+        sum(t.inware_num)
+        FROM
+        mes_storage_wholesale t
+        WHERE
+        base_dockettype = '扫描发料'
+        AND DATE_FORMAT(t.create_time, '%Y%m') = DATE_FORMAT(now(), '%Y%m')
+        AND t.product_code = a.materiel_code
+        AND t.location_code = a.location_code
+        ) AS attr10,
+        (
+        SELECT
+        sum(t.inware_num)
+        FROM
+        mes_storage_wholesale t
+        WHERE
+        base_dockettype = '扫描发料'
+        AND DATE_FORMAT(t.create_time, '%Y') = DATE_FORMAT(now(), '%Y')
+        AND t.product_code = a.materiel_code
+        AND t.location_code = a.location_code
+        ) AS attr11,
+        a.stock_num AS attr12,
+        '' AS attr13,
+        a.area_code AS attr14,
+        a.location_code AS attr15
+        FROM
+        mes_stock_manage a
+        WHERE
+        (a.query5 is null or a.query5 != '成品')
+        <if test="materId!=null and materId!=''">
+            and a.materiel_code = #{materId}
+        </if>
+        <if test="areaCode!=null and areaCode!=''">
+            and a.area_code = #{areaCode}
+        </if>
+        <if test="locationCode!=null and locationCode!=''">
+            and a.location_code = #{locationCode}
+        </if>
+        <if test="null!=ids and ids.size > 0">
+            and a.id in
+            <foreach collection="ids" item="id" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+    </select>
+
+    <!--原材料流水报表-->
+    <select id="selectLsbb" resultType="org.jeecg.modules.mes.storage.vo.ReportVo">
+        select a.product_code as attr1,'' as attr2,a.product_name as attr3,'' as attr4,'' as attr5,'' as attr6,a.unit as
+        attr7,a.inware_num as attr8,
+        '' as attr9,c.purchase_id as attr10,date_format(a.create_time,'%Y-%m-%d') as attr11,a.area_code as
+        attr12,a.location_code as attr13 from mes_storage_wholesale a,
+        mes_certificate_item b,mes_certificate_perk c where a.base_dockettype ='扫描入库' and a.base_rownum = b.id and
+        b.perk_id = c.id
+        <if test="materid!=null and materid!=''">
+            and a.product_code = #{materid}
+        </if>
+        <if test="areaCode!=null and areaCode!=''">
+            and a.area_code = #{areaCode}
+        </if>
+        <if test="locationCode!=null and locationCode!=''">
+            and a.location_code = #{locationCode}
+        </if>
+    </select>
+
+    <!--成品进销存-->
+    <select id="selectCpJxc" resultType="org.jeecg.modules.mes.storage.vo.ReportVo">
+        select a.id, a.materiel_code as attr1,'' as attr2,a.materiel_name as attr3,a.materiel_gague as attr4,'' as attr5,'' as
+        attr6,
+        a.query3 as attr7,b.num as attr8,c.num as attr9,d.num as attr10,e.num as attr11,a.stock_num as attr12,'' as
+        attr13,b.area_code as attr14,b.location_code as attr15 from mes_stock_manage a left join
+        (select t.product_code,sum(t.inware_num) as num, t.area_code, t.location_code from mes_storage_wholesale t where
+        base_dockettype ='制令单扫描入库' and DATE_FORMAT(t.create_time, '%Y%m') = DATE_FORMAT(now(), '%Y%m')
+        <if test="materid!=null and materid!=''">
+            and t.product_code = #{materid}
+        </if>
+        <if test="areaCode!=null and areaCode!=''">
+            and t.area_code = #{areaCode}
+        </if>
+        <if test="locationCode!=null and locationCode!=''">
+            and t.location_code = #{locationCode}
+        </if>
+        group by t.product_code) b on a.materiel_code = b.product_code
+        left join (select t.product_code,sum(t.inware_num) as num from mes_storage_wholesale t where base_dockettype
+        ='制令单扫描入库' and DATE_FORMAT(t.create_time,'%Y') = DATE_FORMAT(now(),'%Y')
+        <if test="materid!=null and materid!=''">
+            and t.product_code = #{materid}
+        </if>
+        <if test="areaCode!=null and areaCode!=''">
+            and t.area_code = #{areaCode}
+        </if>
+        <if test="locationCode!=null and locationCode!=''">
+            and t.location_code = #{locationCode}
+        </if>
+        group by t.product_code) c on a.materiel_code = c.product_code
+        left join (select t.product_code,sum(t.inware_num) as num from mes_storage_wholesale t where base_dockettype
+        ='扫描发货' and DATE_FORMAT(t.create_time,'%Y%m') = DATE_FORMAT(now(),'%Y%m')
+        <if test="materid!=null and materid!=''">
+            and t.product_code = #{materid}
+        </if>
+        <if test="areaCode!=null and areaCode!=''">
+            and t.area_code = #{areaCode}
+        </if>
+        <if test="locationCode!=null and locationCode!=''">
+            and t.location_code = #{locationCode}
+        </if>
+        group by t.product_code) d on a.materiel_code = d.product_code
+        left join (select t.product_code,sum(t.inware_num) as num from mes_storage_wholesale t where base_dockettype
+        ='扫描发货' and DATE_FORMAT(t.create_time,'%Y') = DATE_FORMAT(now(),'%Y')
+        <if test="materid!=null and materid!=''">
+            and t.product_code = #{materid}
+        </if>
+        <if test="areaCode!=null and areaCode!=''">
+            and t.area_code = #{areaCode}
+        </if>
+        <if test="locationCode!=null and locationCode!=''">
+            and t.location_code = #{locationCode}
+        </if>
+        group by t.product_code) e on a.materiel_code = e.product_code
+        where a.query5 ='成品'
+        <if test="materid!=null and materid!=''">
+            and a.materiel_code = #{materid}
+        </if>
+        <if test="areaCode!=null and areaCode!=''">
+            and b.area_code = #{areaCode}
+        </if>
+        <if test="locationCode!=null and locationCode!=''">
+            and b.location_code = #{locationCode}
+        </if>
+    </select>
+
+</mapper>

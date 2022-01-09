@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.mes.inspect.mapper.MesIpqcdocketItemMapper">
+
+	<delete id="deleteByMainId" parameterType="java.lang.String">
+		DELETE 
+		FROM  mes_ipqcdocket_item 
+		WHERE
+			 ipqc_id = #{mainId} 
+	</delete>
+	
+	<select id="selectByMainId" parameterType="java.lang.String" resultType="org.jeecg.modules.mes.inspect.entity.MesIpqcdocketItem">
+		SELECT * 
+		FROM  mes_ipqcdocket_item
+		WHERE
+			 ipqc_id = #{mainId} 
+	</select>
+</mapper>

@@ -1,0 +1,155 @@
+<template>
+  <a-drawer
+    :title="title"
+    :width="width"
+    placement="right"
+    :closable="false"
+    @close="close"
+    :visible="visible">
+  
+    <a-spin :spinning="confirmLoading">
+      <a-form :form="form">
+
+        <a-form-item label="创建日期" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <j-date placeholder="请选择创建日期" v-decorator="['createTime']" :trigger-change="true" :show-time="true" date-format="YYYY-MM-DD HH:mm:ss" style="width: 100%"/>
+        </a-form-item>
+        <a-form-item label="制令单号" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['orderNo']" placeholder="请输入制令单号"></a-input>
+        </a-form-item>
+        <a-form-item label="成品料号" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['productCode']" placeholder="请输入成品料号"></a-input>
+        </a-form-item>
+        <a-form-item label="成品名称" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['productName']" placeholder="请输入成品名称"></a-input>
+        </a-form-item>
+        <a-form-item label="规格" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['specifications']" placeholder="请输入规格"></a-input>
+        </a-form-item>
+        <a-form-item label="生产阶别" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['productionLevel']" placeholder="请输入生产阶别"></a-input>
+        </a-form-item>
+        <a-form-item label="计划数量" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input-number v-decorator="['plannedQuantity']" placeholder="请输入计划数量" style="width: 100%"/>
+        </a-form-item>
+        <a-form-item label="投入数量" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input-number v-decorator="['inputQuantity']" placeholder="请输入投入数量" style="width: 100%"/>
+        </a-form-item>
+        <a-form-item label="入库数量" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input-number v-decorator="['storageQuantity']" placeholder="请输入入库数量" style="width: 100%"/>
+        </a-form-item>
+        <a-form-item label="状态" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['status']" placeholder="请输入状态"></a-input>
+        </a-form-item>
+        
+      </a-form>
+    </a-spin>
+    <a-button type="primary" @click="handleOk">确定</a-button>
+    <a-button type="primary" @click="handleCancel">取消</a-button>
+  </a-drawer>
+</template>
+
+<script>
+
+  import { httpAction } from '@/api/manage'
+  import pick from 'lodash.pick'
+  import { validateDuplicateValue } from '@/utils/util'
+  import JDate from '@/components/jeecg/JDate'  
+  
+  export default {
+    name: "MesProductionCapacityReportModal",
+    components: { 
+      JDate,
+    },
+    data () {
+      return {
+        form: this.$form.createForm(this),
+        title:"操作",
+        width:800,
+        visible: false,
+        model: {},
+        labelCol: {
+          xs: { span: 24 },
+          sm: { span: 5 },
+        },
+        wrapperCol: {
+          xs: { span: 24 },
+          sm: { span: 16 },
+        },
+        confirmLoading: false,
+        validatorRules: {
+        },
+        url: {
+          add: "/produce/mesProductionCapacityReport/add",
+          edit: "/produce/mesProductionCapacityReport/edit",
+        }
+      }
+    },
+    created () {
+    },
+    methods: {
+      add () {
+        this.edit({});
+      },
+      edit (record) {
+        this.form.resetFields();
+        this.model = Object.assign({}, record);
+        this.visible = true;
+        this.$nextTick(() => {
+          this.form.setFieldsValue(pick(this.model,'createTime','orderNo','productCode','productName','specifications','productionLevel','plannedQuantity','inputQuantity','storageQuantity','status'))
+        })
+      },
+      close () {
+        this.$emit('close');
+        this.visible = false;
+      },
+      handleOk () {
+        const that = this;
+        // 触发表单验证
+        this.form.validateFields((err, values) => {
+          if (!err) {
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
+            }
+            let formData = Object.assign(this.model, values);
+            console.log("表单提交数据",formData)
+            httpAction(httpurl,formData,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
+              }
+            }).finally(() => {
+              that.confirmLoading = false;
+              that.close();
+            })
+          }
+         
+        })
+      },
+      handleCancel () {
+        this.close()
+      },
+      popupCallback(row){
+        this.form.setFieldsValue(pick(row,'createTime','orderNo','productCode','productName','specifications','productionLevel','plannedQuantity','inputQuantity','storageQuantity','status'))
+      }
+      
+    }
+  }
+</script>
+
+<style lang="less" scoped>
+/** Button按钮间距 */
+  .ant-btn {
+    margin-left: 30px;
+    margin-bottom: 30px;
+    float: right;
+  }
+</style>

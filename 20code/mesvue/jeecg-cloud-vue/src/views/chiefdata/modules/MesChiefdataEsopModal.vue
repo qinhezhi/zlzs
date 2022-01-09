@@ -1,0 +1,185 @@
+<template>
+  <j-modal
+    :title="title"
+    :width="width"
+    :visible="visible"
+    :confirmLoading="confirmLoading"
+    switchFullscreen
+    @ok="handleOk"
+    @cancel="handleCancel"
+    cancelText="关闭">
+    <a-spin :spinning="confirmLoading">
+      <a-form :form="form">
+
+        <a-form-item label="文件编号" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['fileCode', validatorRules.fileCode]" placeholder="请输入文件编号"></a-input>
+        </a-form-item>
+        <a-form-item label="文件名称" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['fileName', validatorRules.fileName]" placeholder="请输入文件名称"></a-input>
+        </a-form-item>
+        <a-form-item label="生产阶别" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <j-dict-select-tag type="list" v-decorator="['produceGrade', validatorRules.produceGrade]" :trigger-change="true" dictCode="produce_grade" placeholder="请选择生产阶别"/>
+        </a-form-item>
+        <a-form-item label="加工面别" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <j-dict-select-tag type="list" v-decorator="['processFace', validatorRules.processFace]" :trigger-change="true" dictCode="process_face" placeholder="请选择加工面别"/>
+        </a-form-item>
+        <a-form-item label="工序名称" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['processName']" placeholder="请输入工序名称"></a-input>
+        </a-form-item>
+        <a-form-item label="机种料号" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['machineCode', validatorRules.machineCode]" placeholder="请输入机种料号"></a-input>
+        </a-form-item>
+        <a-form-item label="机种名称" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['machineName']" placeholder="请输入机种名称"></a-input>
+        </a-form-item>
+        <a-form-item label="机种规格" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['machineGague']" placeholder="请输入机种规格"></a-input>
+        </a-form-item>
+        <a-form-item label="默认标志" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <j-dict-select-tag type="radio" v-decorator="['defaultToken']" :trigger-change="true" dictCode="yn" placeholder="请选择默认标志"/>
+        </a-form-item>
+        <a-form-item label="版本" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-input v-decorator="['edition']" placeholder="请输入版本"></a-input>
+        </a-form-item>
+        <a-form-item label="ESOP文件" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <j-upload v-decorator="['esopFile', validatorRules.esopFile]" :trigger-change="true"></j-upload>
+        </a-form-item>
+        <a-form-item label="备注" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-textarea v-decorator="['notes']" rows="4" placeholder="请输入备注"/>
+        </a-form-item>
+
+      </a-form>
+    </a-spin>
+  </j-modal>
+</template>
+
+<script>
+
+  import { httpAction } from '@/api/manage'
+  import pick from 'lodash.pick'
+  import { validateDuplicateValue } from '@/utils/util'
+  import JUpload from '@/components/jeecg/JUpload'
+  import JDictSelectTag from "@/components/dict/JDictSelectTag"
+
+
+  export default {
+    name: "MesChiefdataEsopModal",
+    components: { 
+      JUpload,
+      JDictSelectTag,
+    },
+    data () {
+      return {
+        form: this.$form.createForm(this),
+        title:"操作",
+        width:800,
+        visible: false,
+        model: {},
+        labelCol: {
+          xs: { span: 24 },
+          sm: { span: 5 },
+        },
+        wrapperCol: {
+          xs: { span: 24 },
+          sm: { span: 16 },
+        },
+        confirmLoading: false,
+        validatorRules: {
+          fileCode: {
+            rules: [
+              { validator: (rule, value, callback) => validateDuplicateValue('mes_chiefdata_esop', 'file_code', value, this.model.id, callback)},
+            ]
+          },
+          fileName: {
+            rules: [
+              { required: true, message: '请输入文件名称!'},
+            ]
+          },
+          produceGrade: {
+            rules: [
+              { required: true, message: '请输入生产阶别!'},
+            ]
+          },
+          processFace: {
+            rules: [
+              { required: true, message: '请输入加工面别!'},
+            ]
+          },
+          machineCode: {
+            rules: [
+              { required: true, message: '请输入机种料号!'},
+            ]
+          },
+          esopFile: {
+            rules: [
+              { required: true, message: '请输入ESOP文件!'},
+            ]
+          },
+        },
+        url: {
+          add: "/chiefdata/mesChiefdataEsop/add",
+          edit: "/chiefdata/mesChiefdataEsop/edit",
+        }
+      }
+    },
+    created () {
+    },
+    methods: {
+      add () {
+        this.edit({});
+      },
+      edit (record) {
+        this.form.resetFields();
+        this.model = Object.assign({}, record);
+        this.visible = true;
+        this.$nextTick(() => {
+          this.form.setFieldsValue(pick(this.model,'createBy','createTime','fileCode','fileName','produceGrade','processFace','processName','machineCode','machineName','machineGague','defaultToken','edition','esopFile','notes'))
+        })
+      },
+      close () {
+        this.$emit('close');
+        this.visible = false;
+      },
+      handleOk () {
+        const that = this;
+        // 触发表单验证
+        this.form.validateFields((err, values) => {
+          if (!err) {
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
+            }
+            let formData = Object.assign(this.model, values);
+            console.log("表单提交数据",formData)
+            httpAction(httpurl,formData,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
+              }
+            }).finally(() => {
+              that.confirmLoading = false;
+              that.close();
+            })
+          }
+         
+        })
+      },
+      handleCancel () {
+        this.close()
+      },
+      popupCallback(row){
+        this.form.setFieldsValue(pick(row,'createBy','createTime','fileCode','fileName','produceGrade','processFace','processName','machineCode','machineName','machineGague','defaultToken','edition','esopFile','notes'))
+      },
+
+      
+    }
+  }
+</script>

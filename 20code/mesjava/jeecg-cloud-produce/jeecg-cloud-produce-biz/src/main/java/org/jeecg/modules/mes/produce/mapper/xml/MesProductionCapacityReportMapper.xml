@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.mes.produce.mapper.MesProductionCapacityReportMapper">
+    <select id="mesProductionCapacityReport" parameterType="org.jeecg.modules.mes.produce.entity.MesProductionCapacityReport" resultType="org.jeecg.modules.mes.produce.entity.MesProductionCapacityReport">
+        SELECT
+        a.id,
+        a.commandbill_code AS orderNo,
+        a.produce_grade AS productionLevel,
+        a.mechanism_code AS productCode,
+        a.mechanism_name AS productName,
+        a.gague AS specifications,
+        a.plant_num AS plannedQuantity,
+        b.num AS inputQuantity,
+        a.plant_num - a.uninput_num AS storageQuantity,
+        a.input_state AS status,
+        a.create_time AS createTime
+        FROM
+        mes_commandbill_info a,
+        (
+        SELECT
+        commandbill_id,
+        min(delivery_num / quantity) AS num
+        FROM
+        mes_commandbill_pitem
+        GROUP BY
+        commandbill_id
+        ) b
+        WHERE
+        a.id = b.commandbill_id
+        <if test="mesProductionCapacityReport.orderNo!=null and mesProductionCapacityReport.orderNo!=''">
+            and a.commandbill_code = #{mesProductionCapacityReport.orderNo}
+        </if>
+        <if test="mesProductionCapacityReport.productCode != null and mesProductionCapacityReport.productCode != ''">
+            and a.mechanism_code = #{mesProductionCapacityReport.productCode}
+        </if>
+        <if test="mesProductionCapacityReport.productName != null and mesProductionCapacityReport.productName != ''">
+            and a.mechanism_name = #{mesProductionCapacityReport.productName}
+        </if>
+        <if test="mesProductionCapacityReport.productionLevel != null and mesProductionCapacityReport.productionLevel != ''">
+            and a.produce_grade = #{mesProductionCapacityReport.productionLevel}
+        </if>
+        <if test="mesProductionCapacityReport.status != null and mesProductionCapacityReport.status != ''">
+            and a.input_state = #{mesProductionCapacityReport.status}
+        </if>
+        <if test="mesProductionCapacityReport.createTime_begin != null and mesProductionCapacityReport.createTime_begin != ''">
+            and a.create_time &gt;= #{mesProductionCapacityReport.createTime_begin}
+        </if>
+        <if test="mesProductionCapacityReport.createTime_end != null and mesProductionCapacityReport.createTime_end != ''">
+            and a.create_time &lt;= #{mesProductionCapacityReport.createTime_end}
+        </if>
+        ORDER BY
+        a.create_time DESC
+    </select>
+</mapper>

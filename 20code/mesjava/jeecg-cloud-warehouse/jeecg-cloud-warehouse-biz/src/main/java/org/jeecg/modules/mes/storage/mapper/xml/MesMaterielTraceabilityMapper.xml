@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.mes.storage.mapper.MesMaterielTraceabilityMapper">
+    <select id="queryPageList" parameterType="org.jeecg.modules.mes.storage.entity.MesMaterielTraceability" resultType="org.jeecg.modules.mes.storage.entity.MesMaterielTraceability">
+        SELECT
+        msw.id,
+        msw.product_code as 'productCode',
+        msw.product_name as 'productName',
+        msw.create_time as 'createTimeDy',
+        msw.create_by as 'createByDy',
+        msw1.create_time as 'createTimeSh',
+        msw1.create_by as 'createBySh',
+        msw1.inware_num as 'inwareNumSh',
+        msw2.create_time as 'createTimeRk',
+        msw2.create_by as 'createByRk',
+        msw2.inware_num as 'inwareNumRk',
+        msw3.create_time as 'createTimeFl',
+        msw3.create_by as 'createByFl',
+        msw3.outware_num as 'outwareNum',
+        (msw2.inware_num-msw3.outware_num) as 'productJc',
+        mop.supplier_name as 'supplierName',
+        mpi.materiel_gauge as 'materielGauge'
+        FROM
+        mes_storage_wholesale msw
+        LEFT JOIN mes_storage_wholesale msw1 on msw.id=msw1.query4 and msw1.base_dockettype='扫描收货'
+        LEFT JOIN mes_storage_wholesale msw2 on msw.id=msw2.query4 and msw2.base_dockettype='扫描入库'
+        LEFT JOIN mes_storage_wholesale msw3 on msw.id=msw3.query5 and msw3.base_dockettype='扫描发料'
+        LEFT JOIN `jeecg-transaction`.mes_purchase_item mpi on msw1.base_code=mpi.id
+        LEFT JOIN `jeecg-transaction`.mes_order_purchase mop on mpi.purchase_id=mop.id
+        WHERE
+        msw.base_dockettype = '收货打印'
+        <if test="mesMaterielTraceability.productName!=null and mesMaterielTraceability.productName!=''">
+            and msw.product_name = #{mesMaterielTraceability.productName}
+        </if>
+        <if test="mesMaterielTraceability.materielGauge != null and mesMaterielTraceability.materielGauge != ''">
+            and mpi.materiel_gauge = #{mesMaterielTraceability.materielGauge}
+        </if>
+        <if test="mesMaterielTraceability.supplierName != null and mesMaterielTraceability.supplierName != ''">
+            and mop.supplier_name = #{mesMaterielTraceability.supplierName}
+        </if>
+        <if test="mesMaterielTraceability.createTimeDy_begin != null and mesMaterielTraceability.createTimeDy_begin != ''">
+            and msw.create_time &gt;= #{mesMaterielTraceability.createTimeDy_begin}
+        </if>
+        <if test="mesMaterielTraceability.createTimeDy_end != null and mesMaterielTraceability.createTimeDy_end != ''">
+            and msw.create_time &lt;= #{mesMaterielTraceability.createTimeDy_end}
+        </if>
+        <if test="mesMaterielTraceability.createTimeSh_begin != null and mesMaterielTraceability.createTimeSh_begin != ''">
+            and msw1.create_time &gt;= #{mesMaterielTraceability.createTimeSh_begin}
+        </if>
+        <if test="mesMaterielTraceability.createTimeSh_end != null and mesMaterielTraceability.createTimeSh_end != ''">
+            and msw1.create_time &lt;= #{mesMaterielTraceability.createTimeSh_end}
+        </if>
+        <if test="mesMaterielTraceability.createTimeRk_begin != null and mesMaterielTraceability.createTimeRk_begin != ''">
+            and msw2.create_time &gt;= #{mesMaterielTraceability.createTimeRk_begin}
+        </if>
+        <if test="mesMaterielTraceability.createTimeRk_end != null and mesMaterielTraceability.createTimeRk_end != ''">
+            and msw2.create_time &lt;= #{mesMaterielTraceability.createTimeRk_end}
+        </if>
+        <if test="mesMaterielTraceability.createTimeFl_begin != null and mesMaterielTraceability.createTimeFl_begin != ''">
+            and msw3.create_time &gt;= #{mesMaterielTraceability.createTimeFl_begin}
+        </if>
+        <if test="mesMaterielTraceability.createTimeFl_end != null and mesMaterielTraceability.createTimeFl_end != ''">
+            and msw3.create_time &lt;= #{mesMaterielTraceability.createTimeFl_end}
+        </if>
+    </select>
+</mapper>

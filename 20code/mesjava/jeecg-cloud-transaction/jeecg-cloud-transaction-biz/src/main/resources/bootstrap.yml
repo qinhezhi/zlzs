@@ -1,0 +1,26 @@
+server:
+  port: 8003
+spring:
+  application:
+    name: @artifactId@
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        file-extension: yml
+        server-addr: ${spring.cloud.nacos.discovery.server-addr}
+        shared-dataids: jeecg-cloud-transaction.yml
+  main:
+    allow-bean-definition-overriding: true
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 10000
+        readTimeout: 600000
+  sentinel:
+    enabled: true
+resttemplate:
+  sentinel:
+    enabled: true

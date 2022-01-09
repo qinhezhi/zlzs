@@ -1,0 +1,626 @@
+{
+	"pages": [
+		//pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/index/index",
+			"style": {}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {}
+		},
+		{
+			"path": "pages/user/people",
+			"style": {}
+		},
+		{
+			"path": "pages/user/userexit",
+			"style": {}
+		},
+		{
+			"path": "pages/user/userdetail",
+			"style": {}
+		},
+		{
+			"path": "pages/user/useredit",
+			"style": {}
+		},
+		{
+			"path": "pages/home/home",
+			"style": {}
+		},
+		{
+			"path": "pages/home/materiel",  // 物料
+			"style": {}
+		},
+		{
+		    "path" : "pages/home/materielDetail", // 物料详情
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/receive",
+		    "style" : {}
+		}
+		,{
+		    "path" : "pages/home/receiveDetail",
+		    "style" : {}
+		},
+          {  "path" : "pages/home/deviceInformation",
+            "style" : {}
+        },
+        {    "path" : "pages/home/temperatureCurve",
+            "style" : {}
+        },
+        {
+            "path" : "pages/home/temperatureCurveAdd",
+            "style" : {}
+        },
+       {
+            "path" : "pages/home/toolsClean",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/toolsCleanAdd",
+            "style" : {}
+        },
+        {
+            "path" : "pages/home/stir",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/stirAdd",
+            "style" : {}
+        },
+		{
+		    "path" : "pages/home/rewarming",
+		    "style" : {}
+		}
+		,{
+		    "path" : "pages/home/rewarmingAdd",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/maintenancePlan",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/ESOP",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/webView",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/locking",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/receiveDetailSaoMiao",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/inspect",
+		    "style" : {}
+		}
+		,{
+		    "path" : "pages/home/inspectDetail",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/warehouse",
+		    "style" : {}
+		}
+		,{
+		    "path" : "pages/home/warehouseDetail",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/release",
+		    "style" : {}
+		}
+		,{
+		    "path" : "pages/home/releaseDetail",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/sendmaterielDetailSaoMiao",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/sendmateriel",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/sendmaterielDetailSaoMiao",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/firstPieceLoading",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/workOrderMaterialPreparation",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/workOrderMaterialPreparationDetailSaoMiao",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/SsuingOfInstructionSheet",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/instructionReceipt",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/instructionReceiptSaoMiao",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/repairAndDelivery",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/repairAndDeliverySaoMiao",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/storageOfAuxiliaryMaterials",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/storageOfAuxiliaryMaterialsDetail",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/storageOfAuxiliaryMaterialsDetailSaoMiao",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/toolsWarehousing",
+		    "style" : {}
+		}
+		,{
+		    "path" : "pages/home/toolsWarehousingDetail",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/toolsWarehousingDetailSaoMiao",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/materialList",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/returnOfAuxiliaryMaterials",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/SsuingOfInstructionSheetDetailSaoMiao",
+		    "style" : {}
+		},
+		// --------------------------------
+		{
+			"path": "pages/basics/layout",
+			"style": {}
+		},
+		{
+			"path": "pages/basics/background",
+			"style": {}
+		},
+		{
+			"path": "pages/basics/text",
+			"style": {}
+		},
+		{
+			"path": "pages/basics/icon",
+			"style": {}
+		},
+		{
+			"path": "pages/basics/button",
+			"style": {}
+		},
+		{
+			"path": "pages/basics/design",
+			"style": {}
+		},
+		{
+			"path": "pages/basics/tag",
+			"style": {}
+		},
+		{
+			"path": "pages/basics/avatar",
+			"style": {}
+		},
+		{
+			"path": "pages/basics/progress",
+			"style": {}
+		},
+		{
+			"path": "pages/basics/shadow",
+			"style": {}
+		},
+		{
+			"path": "pages/basics/loading",
+			"style": {}
+		},
+		{
+			"path": "pages/component/bar",
+			"style": {}
+		},
+		{
+			"path": "pages/component/nav",
+			"style": {}
+		},
+		{
+			"path": "pages/component/list",
+			"style": {}
+		},
+		{
+			"path": "pages/component/card",
+			"style": {}
+		},
+		{
+			"path": "pages/component/form",
+			"style": {}
+		},
+		{
+			"path": "pages/component/timeline",
+			"style": {}
+		},
+		{
+			"path": "pages/component/chat",
+			"style": {}
+		},
+		{
+			"path": "pages/component/swiper",
+			"style": {}
+		},
+		{
+			"path": "pages/component/modal",
+			"style": {}
+		},
+		{
+			"path": "pages/component/steps",
+			"style": {}
+		}, {
+			"path": "pages/plugin/indexes",
+			"style": {}
+		}, {
+			"path": "pages/plugin/animation",
+			"style": {}
+		}, {
+			"path": "pages/plugin/drawer",
+			"style": {}
+		}, {
+			"path": "pages/plugin/verticalnav",
+			"style": {}
+		},{
+			"path": "pages/common/exit",
+			"style": {}
+		}, {
+			"path": "pages/common/success",
+			"style": {}
+		}
+
+
+        ,{
+            "path" : "pages/home/returnOfAuxiliaryMaterialsDateil",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/returnOfAuxiliaryMaterialsDetailSaoMiao",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/equipmentShutdown",
+            "style" : {}
+        } ,{
+            "path" : "pages/home/equipmentShutdownAdd",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/invalidTime",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/invalidTimeAdd",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/sendmaterielDetail",
+            "style" : {}
+        } ,{
+            "path" : "pages/home/releaseDetailSaoMiao",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/SsuingOfInstructionSheetDetail",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/workOrderMaterialPreparationDetail",
+            "style" : {}
+        }
+		,{
+		    "path" : "pages/home/warehousingInspection",
+		    "style" : {}
+		}
+		,{
+		    "path" : "pages/home/warehousingInspectionDetail",
+		    "style" : {}
+		}
+		// ,{
+		//     "path" : "pages/home/instructionSheetScanningIssuing",
+		//     "style" : {}
+		// }
+        ,{
+            "path" : "pages/home/applicationOfAuxiliaryMaterials",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/applicationOfAuxiliaryMaterialsDetail",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/applicationOfAuxiliaryMaterialsSaoMiao",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/inspectQuality",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/warehousingInspectionQuality",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/onSiteInspection",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/onSiteInspectionQuality",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/firstPieceQualityInspection",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/firstPieceQualityInspectionQuality",
+            "style" : {}
+        }
+		,{
+            "path" : "pages/home/firstPieceQualityInspectionDIPQuality",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/processInspection",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/processInspectionQuality",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/firstPieceLoadingDetail",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/firstPieceLoadingIdDetailSaoMiao",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/instructionSheetLoading",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/instructionSheetLoadingDetail",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/instructionSheetLoadingDetailSaoMiao",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/msg/message",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/home/mesCourseScan",
+            "style" :
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+
+        }
+		,{
+		    "path" : "pages/home/maintain",
+		    "style" : {}
+
+		}
+		,{
+		    "path" : "pages/home/productionLineRestart",
+		    "style" : {}
+
+		}
+        ,{
+            "path" : "pages/home/instructionWithdraw",
+            "style" :
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+
+        },
+		{
+		    "path" : "pages/home/instructionWithTurn",
+		    "style" :
+		    {
+		        "navigationBarTitleText": "",
+		        "enablePullDownRefresh": false
+		    }
+
+		}
+        ,{
+            "path" : "pages/home/instructionWithdrawDetail",
+            "style" :
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+
+        }
+        ,{
+            "path" : "pages/home/instructionWithdrawDetailSaomiao",
+            "style" :
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+
+        }
+        ,{
+            "path" : "pages/home/warehouseDetailSaomiao",
+            "style" :
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+
+        }
+        ,{
+            "path" : "pages/home/chooseCheck",
+            "style" :
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+
+        }
+        ,{
+            "path" : "pages/home/chooseCheckDetail",
+            "style" :
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+
+        }
+        ,{
+            "path" : "pages/home/chooseCheckDetailQuality",
+            "style" :
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+
+        },
+		{
+		    "path" : "pages/home/zsFirstPatrol",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/zsPatrol",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/zsTest",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/testList",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/repairReson",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/zsRepair",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/repairComplete",
+		    "style" : {}
+		},
+		{
+		    "path" : "pages/home/zrepairList",
+		    "style" : {}
+		},
+		{
+			"path" : "pages/home/disqualification",
+			"style" : {}
+		},
+		{
+			"path" : "pages/home/splitBoard",
+			"style" : {}
+		},
+		{
+			"path" : "pages/home/splitMaterial",
+			"style" : {}
+		},
+		{
+			"path": "pages/reports/checkInfo",
+			"style": {
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/reports/otherEquipmentMaintenance",
+			"style": {
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/reports/printingCheckInfo",
+			"style": {
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/reports/reflowCheckInfo",
+			"style": {
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path" : "pages/home/traceBack",
+			"style" : {}
+		},
+		{
+			"path" : "pages/home/changeMaterial",
+			"style" : {}
+		},
+		{
+			"path" : "pages/home/scanningRefueling",
+			"style" : {}
+		}
+    ],
+	"globalStyle": {
+		"mp-alipay": {
+			/* 支付宝小程序特有相关 */
+			"transparentTitle": "always",
+			"allowsBounceVertical": "NO"
+		},
+		"navigationBarBackgroundColor": "#0081ff",
+		"navigationBarTitleText": "MES",
+		"navigationStyle": "custom",
+		"navigationBarTextStyle": "white"
+	},
+	"usingComponts": true,
+	"condition": { //模式配置，仅开发期间生效
+		"current": 0, //当前激活的模式(list 的索引项)
+		"list": [{
+			"name": "表单", //模式名称
+			"path": "pages/index/index", //启动页面
+			"query": "" //启动参数
+		}]
+	}
+
+}

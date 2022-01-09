@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.mes.inspect.mapper.MesInspectionOutMapper">
+
+
+    <select id="selectLplList" resultType="org.jeecg.modules.mes.inspect.vo.InspectVo">
+        select concat(a.month,'月') as month,ifnull(b.sampling_count,'0') as zs,ifnull(b.bad_rate,'0') as lpl,
+        #{goal} as goal,ifnull(b.bad_num,'0') as bls,ifnull(round(1-b.bad_rate,4),'0') as bll
+        from mes_month a left join (
+        select sum(sampling_count) as sampling_count,sum(bad_num) as bad_num,
+        round(sum(sampling_count-bad_num)/sum(sampling_count),4) as bad_rate,
+        DATE_FORMAT(create_time,'%c') as month
+        from mes_inspection_out
+        where product_level= #{level}
+        and create_time between #{begindate} and #{enddate}
+        <if test="linecode!=null and linecode!=''">
+            and product_line = #{linecode}
+        </if>
+        <if test="procode!=null and procode!=''">
+            and product_num = #{procode}
+        </if>
+        group by DATE_FORMAT(create_time,'%c') ) b on a.month = b.month
+        order by a.month*1
+    </select>
+
+    <select id="selectLineLplList" resultType="org.jeecg.modules.mes.inspect.vo.InspectVo">
+        select product_line as name,product_level as value,round(sum(sampling_count-bad_num)/sum(sampling_count),4) as lpl
+         from mes_inspection_out
+         where product_level= #{level}
+         and create_time between #{begindate} and #{enddate}
+        <if test="linecode!=null and linecode!=''">
+            and product_line = #{linecode}
+        </if>
+        <if test="procode!=null and procode!=''">
+            and product_num = #{procode}
+        </if>
+        group by product_line,product_level
+        order by sum(sampling_count-bad_num)/sum(sampling_count) desc
+    </select>
+
+    <select id="selectLplListByDay" resultType="org.jeecg.modules.mes.inspect.vo.InspectVo">
+        select DATE_FORMAT(create_time,'%c/%e') as month,
+		sum(sampling_count) as zs,sum(bad_num) as bls,#{goal} as goal,
+        round(sum(sampling_count-bad_num)/sum(sampling_count),4) as lpl,
+		round(1-(sum(sampling_count-bad_num)/sum(sampling_count)),4) as bll
+        from mes_inspection_out
+        where product_level= #{level}
+        and create_time between #{begindate} and #{enddate}
+        <if test="linecode!=null and linecode!=''">
+            and product_line = #{linecode}
+        </if>
+        <if test="procode!=null and procode!=''">
+            and product_num = #{procode}
+        </if>
+        group by DATE_FORMAT(create_time,'%c/%e')
+    </select>
+
+    <select id="selectLplListByWeek" resultType="org.jeecg.modules.mes.inspect.vo.InspectVo">
+        select concat('W',DATE_FORMAT(create_time,'%v')) as month,
+        sum(sampling_count) as zs,sum(bad_num) as bls,#{goal} as goal,
+        round(sum(sampling_count-bad_num)/sum(sampling_count),4) as lpl,
+        round(1-(sum(sampling_count-bad_num)/sum(sampling_count)),4) as bll
+        from mes_inspection_out
+        where product_level= #{level}
+        and create_time between #{begindate} and #{enddate}
+        <if test="linecode!=null and linecode!=''">
+            and product_line = #{linecode}
+        </if>
+        <if test="procode!=null and procode!=''">
+            and product_num = #{procode}
+        </if>
+        group by DATE_FORMAT(create_time,'%v')
+    </select>
+
+    <select id="selectLplListByYear" resultType="org.jeecg.modules.mes.inspect.vo.InspectVo">
+        select DATE_FORMAT(create_time,'%Y') as month,
+        sum(sampling_count) as zs,sum(bad_num) as bls,#{goal} as goal,
+        round(sum(sampling_count-bad_num)/sum(sampling_count),4) as lpl,
+        round(1-(sum(sampling_count-bad_num)/sum(sampling_count)),4) as bll
+        from mes_inspection_out
+        where product_level= #{level}
+        and create_time between #{begindate} and #{enddate}
+        <if test="linecode!=null and linecode!=''">
+            and product_line = #{linecode}
+        </if>
+        <if test="procode!=null and procode!=''">
+            and product_num = #{procode}
+        </if>
+        group by DATE_FORMAT(create_time,'%Y')
+    </select>
+
+    <select id="selectTopIssue" resultType="org.jeecg.modules.mes.inspect.vo.InspectVo">
+        SELECT B.bod_name as badname,SUM(B.bod_num) AS bls
+        FROM mes_inspection_out A,mes_bod_log B
+        WHERE A.ID = B.OUT_ID
+        AND A.product_level= #{level}
+        and a.create_time between #{begindate} and #{enddate}
+        <if test="linecode!=null and linecode!=''">
+            and product_line = #{linecode}
+        </if>
+        <if test="procode!=null and procode!=''">
+            and product_num = #{procode}
+        </if>
+        GROUP BY B.bod_name
+        ORDER BY SUM(B.bod_num) DESC
+    </select>
+
+    <select id="selectPicLoss" resultType="org.jeecg.modules.mes.inspect.vo.InspectVo">
+        select a.orgname as org,ifnull(b.bll,'0') as bll from mes_org a left join
+        (SELECT b.sys_org_code as org,round(SUM(B.bod_num)/sum(a.sampling_count),4) AS bll
+                FROM mes_inspection_out A,mes_bod_log B
+                WHERE A.ID = B.OUT_ID
+                AND A.product_level= #{level}
+                and a.create_time between #{begindate} and #{enddate}
+        <if test="linecode!=null and linecode!=''">
+            and a.product_line = #{linecode}
+        </if>
+        <if test="procode!=null and procode!=''">
+            and a.product_num = #{procode}
+        </if>
+                GROUP BY b.sys_org_code)
+        b on a.orgname = b.org
+    </select>
+
+    <select id="selectDeptPicLoss" resultType="org.jeecg.modules.mes.inspect.vo.InspectVo">
+        select a.month,ifnull(b.bod_name,'0') as badname,ifnull(b.bls,'0') as bls,ifnull(b.bll,'0') as bll from mes_month a left join
+        (SELECT b.bod_name,DATE_FORMAT(A.create_time,'%c') as month,round(SUM(B.bod_num)/sum(a.sampling_count),4) AS bll,SUM(B.bod_num) as bls
+                FROM mes_inspection_out A,mes_bod_log B
+                WHERE A.ID = B.OUT_ID
+                AND A.product_level= #{level}
+                and b.sys_org_code= #{dept}
+                and a.create_time between #{begindate} and #{enddate}
+        <if test="linecode!=null and linecode!=''">
+            and a.product_line = #{linecode}
+        </if>
+        <if test="procode!=null and procode!=''">
+            and a.product_num = #{procode}
+        </if>
+                GROUP BY b.bod_name,DATE_FORMAT(A.create_time,'%c'))
+        b on a.month = b.month
+        order by a.month*1
+    </select>
+
+
+    <select id="selectTld" resultType="org.jeecg.modules.mes.inspect.vo.ReportVo">
+        select a.materiel_code as attr1,a.client_code as attr2,a.materiel_name as attr3,a.materiel_specs as attr4,a.unit as attr5,a.retreat_num as attr6,
+        a.xs_num as attr7,a.mz_num as attr8,a.remarks as attr9,DATE_FORMAT(a.create_time,'%Y-%m-%d') as attr10
+         from materiel_retreat_record a
+         where 1=1
+        <if test="begindate!=null and begindate!=''">
+            and DATE_FORMAT(a.create_time,'%Y-%m-%d') = #{begindate}
+        </if>
+    </select>
+
+</mapper>
