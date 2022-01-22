@@ -45,6 +45,7 @@ IDE(前端)： WebStorm 或者 IDEA
 1.  启动nacos
 2.  启动minio
 3.  依次启动java，vue，uniapp
+4.  详细的启动步骤参考各个子项目的启动步骤
 
 #### 使用说明
 
