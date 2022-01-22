@@ -4,19 +4,40 @@
 jeewms兄弟产品jeemes，已经发布，微服务版本，包含大屏（改造后开源），PDA，WEB。本软件也是经过商用之后开源，软件还有很多不足之处，我们会第一季度优化，第二季度大家可以使用，有什么问题联系私信联系本人，谢谢大家的批评指正，如果想参与贡献直接联系我，开源不易，且行且珍惜，你的star是我们持续前进的动力。
 
 #### 软件架构
-底层架构基于jeecg-cloud
+底层架构基于jeecg-cloud，详细的技术描述参考jeecg-cloud
+
+技术体系
+
+1、Nacos 服务注册和发现
+2、Nacos 统一配置中心
+3、熔断降级限流 sentinel
+4、feign配合sentinel使用
+5、SpringCloud Gateway
+6、服务监控 actuator
+7、Shiro+Jwt 权限控制
+8、分布式文件系统 minio、阿里OSS
+9、Spring Boot Admin服务监控
+10、链路跟踪 skywalking
+
+技术架构
+
+基础框架：Spring Boot 2.1.3.RELEASE
+Spring Cloud Greenwich.SR3
+Spring Cloud Alibaba 2.1.0.RELEASE
+持久层框架：Mybatis-plus_3.1.2
+安全框架：Apache Shiro 1.4.0，Jwt_3.7.0
+数据库连接池：阿里巴巴Druid 1.1.10
+缓存框架：redis
+日志打印：logback
+其他：fastjson，poi，Swagger-ui，quartz, lombok（简化代码）等。
+
+开发环境
 
 语言：Java 8
-
-IDE(JAVA)： IDEA / Eclipse安装lombok插件
-
-IDE(前端)： WebStorm 或者 IDEA
-
+IDE： IDEA 或 Eclipse （安装lombok插件）
 依赖管理：Maven
-
+数据库：MySQL5.7 & Oracle 11g
 缓存：Redis
-
-功能介绍
 
 组织管理：工厂管理，仓库管理，公司管理，组织架构管理。
 主数据管理：物料主数据，，客户主数据，供应商主数据，价格主数据，工艺主数据，BOM主数据，设备主数据，检验主数据，员工主数据，工序标准价格和工时，规则管理。
