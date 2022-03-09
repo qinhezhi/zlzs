@@ -16,14 +16,14 @@
 
 	<modules>
 		<module>jeecg-common</module>
-		<module>jeecg-cloud-demo</module>
+<!--		<module>jeecg-cloud-demo</module>-->
 		<module>jeecg-cloud-gateway</module>
 		<module>jeecg-cloud-system</module>
 		<module>jeecg-cloud-monitor</module>
 		<module>jeecg-cloud-transaction</module>
-		<module>jeecg-cloud-dataform</module>
+<!--		<module>jeecg-cloud-dataform</module>-->
 		<module>jeecg-cloud-warehouse</module>
-		<module>jeecg-cloud-devicemanage</module>
+<!--		<module>jeecg-cloud-devicemanage</module>-->
 		<module>jeecg-cloud-produce</module>
 		<module>jeecg-cloud-inspect</module>
 		<module>jeecg-cloud-machineFile</module>
@@ -340,21 +340,21 @@
 				<artifactId>jeecg-cloud-transaction-api</artifactId>
 				<version>${jeecgboot.version}</version>
 			</dependency>
-			<dependency>
-				<groupId>org.jeecgframework.cloud</groupId>
-				<artifactId>jeecg-cloud-dataform-api</artifactId>
-				<version>${jeecgboot.version}</version>
-			</dependency>
+<!--			<dependency>-->
+<!--				<groupId>org.jeecgframework.cloud</groupId>-->
+<!--				<artifactId>jeecg-cloud-dataform-api</artifactId>-->
+<!--				<version>${jeecgboot.version}</version>-->
+<!--			</dependency>-->
 			<dependency>
 				<groupId>org.jeecgframework.cloud</groupId>
 				<artifactId>jeecg-cloud-warehouse-api</artifactId>
 				<version>${jeecgboot.version}</version>
 			</dependency>
-			<dependency>
-				<groupId>org.jeecgframework.cloud</groupId>
-				<artifactId>jeecg-cloud-devicemanage-api</artifactId>
-				<version>${jeecgboot.version}</version>
-			</dependency>
+<!--			<dependency>-->
+<!--				<groupId>org.jeecgframework.cloud</groupId>-->
+<!--				<artifactId>jeecg-cloud-devicemanage-api</artifactId>-->
+<!--				<version>${jeecgboot.version}</version>-->
+<!--			</dependency>-->
 			<!-- ?????SDK -->
 			<dependency>
 				<groupId>com.qiniu</groupId>
