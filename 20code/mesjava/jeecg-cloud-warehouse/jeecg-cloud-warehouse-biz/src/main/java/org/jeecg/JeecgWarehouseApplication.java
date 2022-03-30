@@ -20,7 +20,6 @@ import java.net.UnknownHostException;
 public class JeecgWarehouseApplication {
 
     public static void main(String[] args) throws UnknownHostException {
-
         ConfigurableApplicationContext application = SpringApplication.run(JeecgWarehouseApplication.class, args);
         Environment env = application.getEnvironment();
         String ip = InetAddress.getLocalHost().getHostAddress();
