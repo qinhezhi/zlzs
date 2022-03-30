@@ -30,6 +30,5 @@ public class JeecgWarehouseApplication {
                 "Local: \t\thttp://localhost:" + port  + "/\n\t" +
                 "External: \thttp://" + ip + ":" + port  + "/\n\t" +
                 "----------------------------------------------------------");
-
     }
 }
