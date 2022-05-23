@@ -58,7 +58,6 @@ public class MesFileCollectionController {
     @PostMapping("/receiveSpiFile")
     public Result<?> receiveSpiFile(HttpServletRequest request,String line) {
         mesFileCollectionSpiService.receiveSpiFile(request,line);
-
         return Result.ok("上传成功");
     }
 
