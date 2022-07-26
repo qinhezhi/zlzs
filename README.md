@@ -5,6 +5,7 @@ jeewms兄弟产品jeemes，已经发布，微服务版本，包含大屏（改�
 
 #### 软件架构
 底层架构基于jeecg-cloud，详细的技术描述参考jeecg-cloud
+MES更新了底层框架未ruoyi，希望大家耐心等待
 
 技术体系
 
